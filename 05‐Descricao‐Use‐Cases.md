@@ -73,8 +73,8 @@ Main actors - Operador
 3. O sistema exibe os dados do participante e confirma que o estado é "Pago";
 > 3.1. Pagamento Pendente
 > > 3.1.1. O sistema indica que a inscrição não está paga;
-> > 3.1.2. O participante efetua pagamento no momento e mostra comprovativo;
-> > 3.1.3. O Operador regista o pagamento local (Extend);
-> > 3.1.4. O sistema altera o estado para "Pago" e permite prosseguir para o passo 4.
+3.1.2. O participante efetua pagamento no momento e mostra comprovativo;
+3.1.3. O Operador regista o pagamento local (Extend);
+3.1.4. O sistema altera o estado para "Pago" e permite prosseguir para o passo 4.
 4. Clicar no botão de Check-in;
 5. O sistema regista a entrada do participante. Extensions: 3a. Pagamento Pendente (Use Case: Registar Pagamento).
