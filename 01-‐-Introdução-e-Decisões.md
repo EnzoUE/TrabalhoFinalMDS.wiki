@@ -173,6 +173,7 @@ Cada inscrição exige um único pagamento por transferência bancária.
 ### RN6: Opções Obrigatórias
 Se uma opção adicional for marcada como obrigatória, todos os participantes devem selecionar a mesma.
 
+
 ---
 
 ## Conceitos e Entidades Principais
