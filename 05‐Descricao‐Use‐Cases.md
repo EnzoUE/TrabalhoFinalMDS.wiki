@@ -41,8 +41,8 @@ Main actors - Participante
 7. Clicar no botão de confirmar inscrição;
 8. O sistema regista a inscrição e apresenta os dados para pagamento (IBAN e Referência).
 > 8.1 Opção obrigatória em falta.
-> > 8.1.1 O sistema alerta que deve selecionar as opções obrigatórias antes de prosseguir.
-> > 8.1.2Capacidade esgotada.
+> > 8.1.1 O sistema alerta que deve selecionar as opções obrigatórias antes de prosseguir.  
+> > 8.1.2 Capacidade esgotada.
 > > > 8.1.2.1. O evento atingiu o limite de participantes entre o momento da consulta e a submissão.
 
 ## Consultar participantes
@@ -72,9 +72,9 @@ Main actors - Operador
 > > 2.1.1. O operador deve verificar os dados de pesquisa.
 3. O sistema exibe os dados do participante e confirma que o estado é "Pago";
 > 3.1. Pagamento Pendente
-> > 3.1.1. O sistema indica que a inscrição não está paga;
-3.1.2. O participante efetua pagamento no momento e mostra comprovativo;
-3.1.3. O Operador regista o pagamento local (Extend);
+> > 3.1.1. O sistema indica que a inscrição não está paga;  
+3.1.2. O participante efetua pagamento no momento e mostra comprovativo;  
+3.1.3. O Operador regista o pagamento local (Extend);  
 3.1.4. O sistema altera o estado para "Pago" e permite prosseguir para o passo 4.
 4. Clicar no botão de Check-in;
 5. O sistema regista a entrada do participante.
