@@ -77,4 +77,4 @@ Main actors - Operador
 3.1.3. O Operador regista o pagamento local (Extend);
 3.1.4. O sistema altera o estado para "Pago" e permite prosseguir para o passo 4.
 4. Clicar no botão de Check-in;
-5. O sistema regista a entrada do participante. Extensions: 3a. Pagamento Pendente (Use Case: Registar Pagamento).
+5. O sistema regista a entrada do participante.
