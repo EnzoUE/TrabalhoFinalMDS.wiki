@@ -9,3 +9,20 @@
 
 # Criar conta
 ## Main actors - Participante
+
+# Gerir eventos
+## Main actors - Administrador
+
+# Inscrever em eventos
+## Main actors - Participante
+
+# Consultar participantes
+## Main actors - Administrador
+
+# Confirmar pagamento
+## Main actors - Administrador
+
+# Check-in
+## Main actors - Operador
+
+#
