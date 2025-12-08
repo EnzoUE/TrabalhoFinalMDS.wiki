@@ -16,5 +16,4 @@ O sistema foi desenhado para resolver problemas comuns na gestão de eventos, ta
 
 Abaixo apresenta-se o diagrama de classes final, desenhado no Visual Paradigm Community, que reflete a estrutura da base de dados e a lógica de negócio implementada.
 
-![Diagrama de Classes]
-![Class Diagram1](https://github.com/user-attachments/assets/e96c0c6f-a7cb-4c87-ad48-2be038667026)
+![Diagrama de Classes](https://github.com/user-attachments/assets/e96c0c6f-a7cb-4c87-ad48-2be038667026)
