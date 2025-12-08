@@ -56,7 +56,25 @@ Main actors - Administrador
 
 ## Confirmar pagamento
 Main actors - Administrador
+1. Efetuar login;
+2. Consultar a lista de participantes de um evento;
+3. Identificar uma inscrição com estado "Pendente de Pagamento";
+4. Verificar a receção da transferência bancária (externo ao sistema);
+5. Selecionar a inscrição e clicar em "Confirmar Pagamento";
+6. O sistema altera o estado da inscrição para "Paga".
+
 
 ## Check-in
 Main actors - Operador
-
+1. Efetuar login no dia do evento;
+2. Pesquisar o participante por nome ou email (Use Case: Procurar Participante);
+> 2.1. Participante não encontrado
+> > 2.1.1. O operador deve verificar os dados de pesquisa.
+3. O sistema exibe os dados do participante e confirma que o estado é "Pago";
+> 3.1. Pagamento Pendente
+> > 3.1.1. O sistema indica que a inscrição não está paga;
+> > 3.1.2. O participante efetua pagamento no momento e mostra comprovativo;
+> > 3.1.3. O Operador regista o pagamento local (Extend);
+> > 3.1.4. O sistema altera o estado para "Pago" e permite prosseguir para o passo 4.
+4. Clicar no botão de Check-in;
+5. O sistema regista a entrada do participante. Extensions: 3a. Pagamento Pendente (Use Case: Registar Pagamento).
