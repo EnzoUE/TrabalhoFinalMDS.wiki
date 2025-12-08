@@ -346,17 +346,17 @@ Os requisitos de sistema especificam de forma detalhada e precisa as funcionalid
 
 ## Requisitos de Domínio
 
-### RD01 - Regras de Negócio Obrigatórias
+### 01 - Regras de Negócio Obrigatórias
 
-#### RD01.1 - Pagamento Único por Transferência
+#### 01.1 - Pagamento Único por Transferência
 - O sistema deve suportar exclusivamente pagamentos por transferência bancária.
 - Cada inscrição deve ter apenas um registo de pagamento associado.
 
-#### RD01.2 - Fases de Inscrição Fixas
+#### 01.2 - Fases de Inscrição Fixas
 - Todos os eventos devem ter exatamente 3 fases de inscrição: Early, Late, Durante o Evento.
 - As fases são sequenciais e não se sobrepõem.
 
-#### RD01.3 - Tipos de Participante
+#### 01.3 - Tipos de Participante
 - O sistema deve suportar exatamente 2 tipos de participante: Estudante e Não Estudante.
 - Cada participante tem um tipo único definido no registo.
 
