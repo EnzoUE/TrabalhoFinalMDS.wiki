@@ -84,3 +84,14 @@ Visto que a descrição do sistema apresentava alguns pontos em aberto, foram to
 | **Inscrever** | Participante | 1. O Participante seleciona o evento e o tipo de bilhete.<br>2. Escolhe opções adicionais.<br>3. O sistema calcula o total.<br>4. A inscrição fica em estado "Pendente" até pagamento. |
 | **Confirmar Pagamento** | Administrador | 1. O Administrador verifica o extrato bancário (externo).<br>2. Localiza a inscrição pendente no sistema.<br>3. Altera o estado para "Pago". |
 | **Realizar Check-in** | Operador | 1. O Operador pesquisa o participante.<br>2. Verifica se o estado é "Pago".<br>3. Regista a entrada no sistema.<br>*(Extensão: Se não pago, regista pagamento local)*. |
+
+## Conclusão
+
+Este relatório apresentou a especificação técnica completa do sistema **Eventastic**, desenhado para centralizar e modernizar a gestão de eventos da instituição.
+
+Através da modelação apresentada (Diagramas de Use Cases e Classes) e da definição rigorosa dos requisitos, foi possível estruturar uma solução que resolve os problemas de dispersão de dados e controlo financeiro identificados inicialmente. O sistema proposto garante:
+1.  **Integridade Financeira:** Através do controlo estrito de transferências bancárias e fases de inscrição.
+2.  **Flexibilidade:** Permitindo a gestão simultânea de múltiplos eventos com configurações distintas.
+3.  **Eficiência Operacional:** Agilizando o processo de check-in e validação de participantes.
+
+Com esta documentação, considera-se encerrada a fase de modelação e design, reunindo-se todas as condições necessárias para avançar para a fase de implementação do backend.
