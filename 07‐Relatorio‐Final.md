@@ -12,6 +12,14 @@ O sistema foi desenhado para resolver problemas comuns na gestão de eventos, ta
 * Venda de itens adicionais (Merch, Almoços) com registo histórico de preço.
 * Rastreabilidade de quem validou pagamentos e quem realizou check-ins.
 
+## Atores do Sistema
+
+Foram identificados três atores principais que interagem com o sistema:
+
+* **Administrador:** Responsável pela gestão integral dos eventos (criação, edição, fases, preços), confirmação de pagamentos e extração de listagens.
+* **Participante:** Utilizador que consulta eventos, realiza inscrições, seleciona opções adicionais e consulta o estado da sua participação.
+* **Operador:** Ator focado na logística do dia do evento, responsável pelo check-in e resolução de pagamentos excecionais no local.
+
 ## Diagrama de Classes (UML)
 
 Abaixo apresenta-se o diagrama de classes final, desenhado no Visual Paradigm Community, que reflete a estrutura da base de dados e a lógica de negócio implementada.
