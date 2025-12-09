@@ -2,23 +2,23 @@
 
 # Sistema de Gestão de Eventos
 
-Este projeto consiste na modelação e arquitetura de um sistema de informação robusto para a gestão de eventos, inscrições, pagamentos e controlo de acessos (check-in). O foco principal foi garantir a integridade dos dados financeiros e a auditabilidade das operações.
+Este projeto consiste na modelação e arquitetura de um sistema de informação robusto para a gestão de eventos, inscrições, pagamentos e controlo de chegada aos eventos(check-in). O foco principal foi garantir o funcionamento correto do sistema como um todo, garantido o funcionamento de todas as operações.
 
 ## Visão Geral do Projeto
 
 O sistema foi desenhado para resolver problemas comuns na gestão de eventos, tais como:
 * Variação de preços baseada na data de inscrição (Fases: Early Bird, Regular, Late).
 * Diferenciação de tipos de participantes (Estudantes vs. Não Estudantes).
-* Venda de itens adicionais (Merch, Almoços) com registo histórico de preço.
-* Rastreabilidade de quem validou pagamentos e quem realizou check-ins.
+* Venda de itens adicionais (Almoços, Cafés e afins).
+* Rastreamento de quem validou pagamentos e quem realizou check-ins.
 
 ## Atores do Sistema
 
 Foram identificados três atores principais que interagem com o sistema:
 
-* **Administrador:** Responsável pela gestão integral dos eventos (criação, edição, fases, preços), confirmação de pagamentos e extração de listagens.
+* **Administrador:** Responsável pela gestão integral dos eventos(criação, edição, fases, preços), confirmação de pagamentos, entre oturas operações.
 * **Participante:** Utilizador que consulta eventos, realiza inscrições, seleciona opções adicionais e consulta o estado da sua participação.
-* **Operador:** Ator focado na logística do dia do evento, responsável pelo check-in e resolução de pagamentos excecionais no local.
+* **Operador:** Ator focado na logística do dia do evento, responsável pelo check-in e resolução de pagamentos excepcionais no local.
 
 Optou-se pela utilização de **Herança** para a gestão de atores do sistema. A classe abstrata `Utilizador` centraliza atributos comuns (ID, nome, email, password) e métodos de autenticação.
 
@@ -38,8 +38,8 @@ Abaixo apresenta-se o diagrama de classes final, desenhado no Visual Paradigm Co
 
 Visto que a descrição do sistema apresentava alguns pontos em aberto, foram tomadas as seguintes decisões para garantir a consistência do projeto, conforme exigido na avaliação:
 
-* **D1 - Operador Distinto:** O Operador foi modelado como um ator separado do Administrador. Isto permite restringir permissões (o staff do check-in não deve poder alterar preços ou cancelar eventos).
-* **D2 - Autenticação Obrigatória:** Todos os participantes devem criar conta antes de se inscreverem. Isto é necessário para garantir o histórico de inscrições e a segurança dos dados pessoais.
+* **D1 - Operador Distinto:** O Operador foi modelado como um ator separado do Administrador. Isto permite restringir permissões (o staff do check-in não deve poder alterar preços ou cancelar eventos por exemplo).
+* **D2 - Autenticação Obrigatória:** Todos os participantes devem criar conta antes de se inscreverem, isto é necessário para garantir o histórico de inscrições e a segurança dos dados pessoais.
 * **D3 - Fases Automáticas:** A transição entre fases de inscrição (Early/Late) é gerida automaticamente pelo sistema com base na data atual, evitando erros manuais de cálculo de preço.
 * **D4 - Pagamento Excecional:** O pagamento no local é tratado como uma exceção gerida exclusivamente pelo Operador; o fluxo normal exige sempre transferência bancária prévia.
 * **D5 - Exportação:** As listagens de participantes são geradas em formato PDF para garantir consistência visual na impressão e apoio logístico.
