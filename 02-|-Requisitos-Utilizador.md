@@ -82,6 +82,9 @@ O sistema deve apresentar ao Participante, após a inscrição, as instruções 
 ### 06.4 - Consultar Inscrições
 O sistema deve permitir que Participantes consultem o estado das suas inscrições em eventos.
 
+### 06.5 - Editar Inscrição Pendente
+O sistema deve permitir que os participantes editem os dados da inscrição **apenas** enquanto o estado for "Pendente de Pagamento"
+
 ---
 
 ## 07 - Gestão de Participantes (Administrador)
@@ -90,7 +93,10 @@ O sistema deve permitir que Participantes consultem o estado das suas inscriçõ
 O sistema deve permitir que Administradores consultem a lista de participantes inscritos em cada evento, visualizando tipo de inscrição, fase aplicada, opções selecionadas, valor a pagar e estado do pagamento.
 
 ### 07.2 - Exportar Lista de Participantes
-O sistema deve permitir que Administradores exportem a lista de participantes de um evento em formato PDF para apoio à preparação logística.
+O sistema deve permitir que Administradores exportem a lista de participantes de um evento em formato PDF para apoio à preparação logística e CSV/EXCEL para filtragem e dados editáveis
+
+### 07.2 - Gerir Expirações 
+O sistema deve verificar periodicamente as inscrições "Pendentes" e alterar automáticamente o estado para "Expirada" e libertar uma vaga
 
 ---
 
