@@ -174,6 +174,9 @@ Cada inscrição exige um único pagamento por transferência bancária.
 ### RN6: Opções Obrigatórias
 Se uma opção adicional for marcada como obrigatória, todos os participantes devem selecionar a mesma.
 
+### RN7: Caducação Automática e Libertação de Capacidade
+O sistema deve verificar de forma periodica as inscrições que se encontram em estado "Pendente de Pagamento" para se caso a data ultrapassar o limite definido, o sistema alterar o estado da inscrição para "Expirada" e ao mesmo tempo aumentar a contagem de vagas disponiveis para o evento em questão.
+
 
 ---
 
