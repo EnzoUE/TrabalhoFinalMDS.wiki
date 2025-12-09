@@ -124,13 +124,13 @@ Responsável pelo processo de check-in no dia do evento. Pode:
 ---
 
 ### D9: Formatos de Exportação
-**Problema:** O enunciado menciona "exportação ou impressão" sem especificar formatos.
+**Problema:** O enunciado menciona "exportação ou impressão" não especificando a formatação (PDF, CSV, XLSX,...)
 
-**Decisão:** O sistema permite exportar listas de participantes em formato **PDF**.
+**Decisão:** O sistema permite exportar listas de participantes em dois formatos **PDF** e **CSV** ou **EXCEL**.
 
 **Justificação:** 
-- Formato universal, profissional e de fácil uso
-- Mantém formatação consistente
+- PDF - Para documentos prontos a imprimir (lista de validação), garante uma formatação fixa
+- CSV/EXCEL - Para ficehiros editáveis, ótimo para filtrar por dados, importação de emails.
 
 ---
 
