@@ -22,6 +22,12 @@ Foram identificados três atores principais que interagem com o sistema:
 
 Optou-se pela utilização de **Herança** para a gestão de atores do sistema. A classe abstrata `Utilizador` centraliza atributos comuns (ID, nome, email, password) e métodos de autenticação.
 
+## Diagrama de Use Cases (UML)
+
+O diagrama abaixo ilustra as interações principais entre os Atores e o Sistema.
+
+![Diagrama de Use Cases]<img width="926" height="753" alt="image" src="https://github.com/user-attachments/assets/af458335-fb23-4e33-99a5-db64ea35a5bd" />
+
 ## Diagrama de Classes (UML)
 
 Abaixo apresenta-se o diagrama de classes final, desenhado no Visual Paradigm Community, que reflete a estrutura da base de dados e a lógica de negócio implementada.
