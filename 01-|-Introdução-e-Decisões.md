@@ -204,6 +204,7 @@ As seguintes entidades foram identificadas para modelação:
 1. **Pendente de Pagamento** - Inscrição submetida, aguarda confirmação de transferência
 2. **Paga** - Pagamento confirmado pelo Administrador
 3. **Check-in Realizado** - Participante registou entrada no evento
+4. **Expirada** - O prazo de pagamento foi excedido e uma vaga foi libertada
 
 ### Fases de Inscrição
 1. **Early** - Inscrição antecipada (preço reduzido)
