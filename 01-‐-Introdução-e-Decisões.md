@@ -67,11 +67,12 @@ Responsável pelo processo de check-in no dia do evento. Pode:
 **Problema:** O enunciado não especifica se as inscrições podem ser alteradas após submissão.
 
 **Decisão:** 
-- Participantes **NÃO podem editar** dados da inscrição após submissão
-- Participantes **NÃO podem cancelar** inscrições
-- Apenas Administradores podem alterar inscrições em situações excecionais
+- Participantes **podem editar** dados da inscrição apenas enquanto o estado estiver "Pendente Pagamento"
+- Após a confirmação do pagamento (estado "Paga"), a edição fica bloqueada para o Participante
+- Participantes **NÃO podem cancelar** inscrições depois de as mesmas estarem em estado "Pago"
+- Os Administradores têm permissão total para alterarem qualquer inscrição para qualquer estado
 
-**Justificação:** Esta restrição simplifica a gestão de pagamentos e evita inconsistências entre inscrições e transferências bancárias já realizadas.
+**Justificação:** Ao ser possivel editar inscrições enquanto pedido estiver "Pendente" garante que o Administrador não é subcarregado com pedidos de edição. O sistema recalcula o valor automáticamente durante a fase "Pendente" 
 
 ---
 
