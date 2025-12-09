@@ -20,6 +20,8 @@ Foram identificados três atores principais que interagem com o sistema:
 * **Participante:** Utilizador que consulta eventos, realiza inscrições, seleciona opções adicionais e consulta o estado da sua participação.
 * **Operador:** Ator focado na logística do dia do evento, responsável pelo check-in e resolução de pagamentos excecionais no local.
 
+Optou-se pela utilização de **Herança** para a gestão de atores do sistema. A classe abstrata `Utilizador` centraliza atributos comuns (ID, nome, email, password) e métodos de autenticação.
+
 ## Diagrama de Classes (UML)
 
 Abaixo apresenta-se o diagrama de classes final, desenhado no Visual Paradigm Community, que reflete a estrutura da base de dados e a lógica de negócio implementada.
