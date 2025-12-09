@@ -43,9 +43,12 @@ Responsável pelo processo de check-in no dia do evento. Pode:
 ---
 
 ### D2: Autenticação de Participantes
-**Problema:** O enunciado não especifica se os Participantes precisam de autenticação.
+**Problema:** O enunciado não especifica o método de login.
 
 **Decisão:** Os Participantes precisam de se autenticar no sistema para realizar inscrições.
+- Os participantes precisam de se autenticar para realizar inscrições
+- O **endereço de email** será utilizado como identificador único (username)
+- Evita duplicidade de contas (o sistema valida se o email já existe)
 
 **Justificação:** A autenticação permite que o Participante consulte o histórico das suas inscrições e garante a segurança dos seus dados pessoais.
 
@@ -102,12 +105,12 @@ Responsável pelo processo de check-in no dia do evento. Pode:
 ### D7: Sistema de Notificações
 **Problema:** O enunciado menciona que participantes "recebem instruções" mas não especifica se são por email.
 
-**Decisão:** O sistema **NÃO** envia notificações automáticas por email.
+**Decisão:** O sistema **NÃO** envia notificações automáticas por email por simplificação.
 
 **Justificação:** 
 - Simplifica a implementação inicial do sistema
 - As instruções de pagamento são apresentadas no ecrã após a inscrição
-- O Participante pode consultar a informação a qualquer momento após autenticação
+- O Participante pode consultar a informação a qualquer momento após autenticação (recebe feedback  imediato)
 
 ---
 
@@ -146,7 +149,7 @@ Responsável pelo processo de check-in no dia do evento. Pode:
 
 **Justificação:** 
 - Permite flexibilidade em situações excecionais
-- Mantém o rastreamento do pagamento
+- Mantém o registo de quemautorizou a entrada, permitindo ao Administrador auditar posteriormente os pagamentos recebidos e validados
 - O Administrador pode posteriormente confirmar a receção da transferência
 
 ---
