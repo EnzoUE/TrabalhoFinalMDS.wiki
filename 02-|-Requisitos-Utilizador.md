@@ -2,159 +2,123 @@
 
 ## Introdução
 
-Os requisitos de utilizador descrevem, de forma abstrata e de alto nível, os serviços que o sistema deve fornecer e as restrições sob as quais deve operar. Estão escritos em linguagem natural para serem compreendidos por todos os stakeholders do projeto.
+Os requisitos de utilizador descrevem os serviços que o sistema deve fornecer e as restrições sob as quais deve operar, para serem compreendidos por todos os stakeholders do projeto.
 
 ---
 
-## 01 - Gestão de Autenticação
+## Autenticação e Contas
 
-### 01.1 - Criar Conta
-O sistema deve permitir que novos utilizadores(Participantes) criem uma conta fornecendo os seus dados pessoais.
+**01** - O sistema deve permitir que novos participantes criem conta com os seus dados pessoais (nome, email, password, tipo de participante).
 
-### 01.2 - Autenticar Utilizador
-O sistema deve permitir que utilizadores registados(Administradores, Participantes e Operadores) se autentiquem para aceder às funcionalidades do sistema.
+**02** - Todos os utilizadores (Administrador, Participante, Operador) devem conseguir fazer login com email e password.
 
-### 01.3 - Terminar Sessão
-O sistema deve permitir que utilizadores autenticados terminem a sua sessão de forma segura.
+**03** - O sistema deve permitir fazer logout de forma segura.
 
 ---
 
-## 02 - Gestão de Eventos (Administrador)
+## Gestão de Eventos (Administrador)
 
-### 02.1 - Criar Evento
-O sistema deve permitir que Administradores criem novos eventos, especificando o seu nome, descrição, local, datas e horário, número máximo de participantes, período de inscrições e custo de entrada.
+**04** - O Administrador deve poder criar eventos novos indicando: nome, descrição, local, datas, horário, número máximo de participantes, período de inscrições e dados de pagamento (IBAN, referência).
 
-### 02.2 - Editar Evento
-O sistema deve permitir que Administradores editem informações de eventos existentes.
+**05** - O Administrador deve poder editar informações de eventos já criados.
 
-### 02.3 - Cancelar Evento
-O sistema deve permitir que Administradores cancelem eventos quando/se necessário.
+**06** - O Administrador deve poder cancelar eventos.
 
-### 02.4 - Consultar Eventos
-O sistema deve permitir que Administradores consultem a lista de todos os eventos criados no sistema.
+**07** - O Administrador deve poder ver a lista de todos os eventos.
 
 ---
 
-## 03 - Gestão de Fases de Inscrição (Administrador)
+## Fases de Inscrição e Preços (Administrador)
 
-### 03.1 - Definir Fases de Inscrição
-O sistema deve permitir que Administradores definam diferentes fases de inscrição para cada evento(Early, Late, Durante o Evento), especificando as datas de início e fim de cada fase.
+**08** - O Administrador deve poder definir 3 fases de inscrição para cada evento (Early, Late, Durante Evento) com datas de início e fim.
 
-### 03.2 - Definir Preços por Fase
-O sistema deve permitir que Administradores definam preços diferentes para cada fase de inscrição, distinguindo entre os participantes estudantes e os não estudantes.
+**09** - O Administrador deve poder definir preços diferentes para cada fase, separando estudantes e não estudantes.
 
-### 03.3 - Transição Automática de Fases
-O sistema deve mudar automaticamente a fase de inscrição ativa com base nas datas definidas, sem intervenção manual.
+**10** - O sistema deve mudar automaticamente a fase ativa conforme as datas, sem precisar de intervenção manual.
 
 ---
 
-## 04 - Gestão de Opções Adicionais (Administrador)
+## Opções Adicionais (Administrador)
 
-### 04.1 - Criar Opções Adicionais
-O sistema deve permitir que Administradores criem opções adicionais para cada evento (como almoço, jantar, coffee-break), especificando descrição, preço e se é obrigatória ou opcional.
+**11** - O Administrador deve poder criar opções adicionais para eventos (ex: almoço, jantar) indicando nome, preço e se é obrigatória.
 
-### 04.2 - Editar Opções Adicionais
-O sistema deve permitir que Administradores editem ou removam opções adicionais de eventos.
+**12** - O Administrador deve poder editar ou remover opções adicionais.
 
 ---
 
-## 05 - Consulta de Eventos (Participante)
+## Consulta de Eventos (Participante)
 
-### 05.1 - Listar Eventos Disponíveis
-O sistema deve permitir que Participantes consultem a lista de eventos com inscrições abertas.
+**13** - O Participante deve poder ver a lista de eventos disponíveis (com inscrições abertas).
 
-### 05.2 - Visualizar Detalhes do Evento
-O sistema deve permitir que Participantes visualizem informações detalhadas de um evento, incluindo descrição, local, datas, tipos de inscrição disponíveis, preços por fase, opções adicionais e instruções de pagamento.
+**14** - O Participante deve poder ver os detalhes completos de um evento: descrição, local, datas, preços por fase, opções adicionais e informações de pagamento.
 
 ---
 
-## 06 - Inscrição em Eventos (Participante)
+## Inscrições (Participante)
 
-### 06.1 - Inscrever-se em Evento
-O sistema deve permitir que Participantes se inscrevam num evento, selecionando o tipo de participante (estudante/não estudante) e escolhendo as opções adicionais desejadas.
+**15** - O Participante deve poder inscrever-se num evento escolhendo o tipo (estudante/não estudante) e selecionando opções adicionais.
 
-### 06.2 - Calcular Valor da Inscrição
-O sistema deve calcular automaticamente o valor total da inscrição com base no tipo de participante, fase de inscrição ativa e opções adicionais selecionadas.
+**16** - O sistema deve calcular automaticamente o preço total com base no tipo de participante, fase atual e opções escolhidas.
 
-### 06.3 - Visualizar Instruções de Pagamento
-O sistema deve apresentar ao Participante, após a inscrição, as instruções completas para realizar o pagamento por transferência bancária (IBAN, referência, valor, e afins).
+**17** - Depois de confirmar a inscrição, o sistema deve mostrar as instruções de pagamento (IBAN, referência, valor).
 
-### 06.4 - Consultar Inscrições
-O sistema deve permitir que Participantes consultem o estado das suas inscrições em eventos.
+**18** - O Participante deve poder consultar as suas inscrições e ver o estado de cada uma.
 
-### 06.5 - Editar Inscrição Pendente
-O sistema deve permitir que os participantes editem os dados da inscrição **apenas** enquanto o estado for "Pendente de Pagamento"
+**19** - O Participante deve poder editar a inscrição apenas enquanto estiver "Pendente de Pagamento".
 
 ---
 
-## 07 - Gestão de Participantes (Administrador)
+## Gestão de Participantes (Administrador)
 
-### 07.1 - Consultar Lista de Participantes
-O sistema deve permitir que Administradores consultem a lista de participantes inscritos em cada evento, visualizando tipo de inscrição, fase aplicada, opções selecionadas, valor a pagar e estado do pagamento.
+**20** - O Administrador deve poder ver a lista de todos os inscritos num evento com: tipo, fase, opções escolhidas, valor e estado do pagamento.
 
-### 07.2 - Exportar Lista de Participantes
-O sistema deve permitir que Administradores exportem a lista de participantes de um evento em formato PDF para apoio à preparação logística e CSV/EXCEL para filtragem e dados editáveis
+**21** - O Administrador deve poder exportar a lista de participantes em PDF (para imprimir) ou CSV/Excel (para editar).
 
-### 07.2 - Gerir Expirações 
-O sistema deve verificar periodicamente as inscrições "Pendentes" e alterar automáticamente o estado para "Expirada" e libertar uma vaga
+**22** - O sistema deve verificar periodicamente as inscrições pendentes e marcar como "Expirada" se passou do prazo, libertando a vaga.
 
 ---
 
-## 08 - Gestão de Pagamentos (Administrador)
+## Pagamentos (Administrador)
 
-### 08.1 - Registar Confirmação de Pagamento
-O sistema deve permitir que Administradores registem a confirmação de transferências bancárias recebidas, associando-as às respetivas inscrições.
+**23** - O Administrador deve poder confirmar que recebeu uma transferência bancária, marcando a inscrição como "Paga".
 
-### 08.2 - Adicionar Notas de Pagamento
-O sistema deve permitir que Administradores adicionem notas ou observações relacionadas com pagamentos de inscrições.
+**24** - O Administrador deve poder adicionar notas sobre pagamentos (ex: observações sobre a transferência).
 
-### 08.3 - Consultar Estado de Pagamentos
-O sistema deve permitir que Administradores consultem o estado de pagamento de todas as inscrições de um evento.
+**25** - O Administrador deve poder ver o estado de pagamento de todas as inscrições de um evento.
 
 ---
 
-## 09 - Check-in no Evento (Operador)
+## Check-in (Operador)
 
-### 09.1 - Procurar Participante
-O sistema deve permitir que Operadores procurem participantes por nome ou email.
+**26** - O Operador deve poder procurar participantes por nome ou email.
 
-### 09.2 - Consultar Informação do Participante
-O sistema deve permitir que Operadores consultem informações de um participante, incluindo tipo de inscrição, fase aplicada, opções adicionais e estado do pagamento.
+**27** - O Operador deve poder ver os dados de um participante: tipo, fase, opções e estado do pagamento.
 
-### 09.3 - Registar Check-in
-O sistema deve permitir que Operadores registem o check-in de participantes cujo pagamento já foi confirmado.
+**28** - O Operador deve poder registar o check-in apenas se o pagamento já estiver confirmado.
 
-### 09.4 - Registar Pagamento Excecional no Local
-O sistema deve permitir que Operadores registem pagamentos excecionais realizados no local do evento, mediante a apresentação do comprovativo da transferência bancária.
+**29** - Em situações excecionais, o Operador deve poder registar pagamento feito no local se o participante mostrar comprovativo da transferência.
 
 ---
 
-## 10 - Restrições e Validações
+## Validações Importantes
 
-### 10.1 - Validar Capacidade do Evento
-O sistema não deve permitir inscrições quando o número máximo de participantes de um evento for atingido.
+**30** - O sistema não deve permitir inscrições quando o evento estiver cheio.
 
-### 10.2 - Validar Período de Inscrições
-O sistema não deve permitir inscrições fora do período global de inscrições definido para o evento.
+**31** - O sistema não deve permitir inscrições fora do período definido.
 
-### 10.3 - Validar Opções Obrigatórias
-O sistema deve garantir que, durante a inscrição, todas as opções marcadas como obrigatórias sejam selecionadas/preenchidas pelo Participante.
+**32** - O sistema deve garantir que opções obrigatórias são selecionadas durante a inscrição.
 
-### 10.4 - Validar Estado de Pagamento
-O sistema não deve permitir check-in de participantes cujo pagamento não foi confirmado, exceto em casos de pagamento excecional no local.
+**33** - O sistema só deve permitir check-in se o pagamento estiver confirmado (exceto pagamentos no local com comprovativo).
 
 ---
 
-## 11 - Regras de Acesso
+## Controlo de Acessos
 
-### 11.1 - Acesso às Funcionalidades de Administrador
-O sistema deve restringir o acesso às funcionalidades de gestão de eventos, confirmação de pagamentos e exportação de listas apenas a utilizadores com perfil de Administrador.
+**34** - Apenas Administradores podem gerir eventos, confirmar pagamentos e exportar listas.
 
-### 11.2 - Acesso às Funcionalidades de Operador
-O sistema deve restringir o acesso às funcionalidades de check-in e registo de pagamentos no local apenas a utilizadores com perfil de Operador.
+**35** - Apenas Operadores podem fazer check-in e registar pagamentos no local.
 
-### 11.3 - Acesso às Funcionalidades de Participante
-O sistema deve permitir que Participantes acedam apenas às suas próprias inscrições e eventos públicos disponíveis.
+**36** - Participantes só podem ver e editar as suas próprias inscrições.
 
 ---
 
