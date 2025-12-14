@@ -78,7 +78,7 @@ Os requisitos de utilizador descrevem os serviços que o sistema deve fornecer e
 
 ---
 
-## Pagamentos (Administrador)
+## Gestão de Pagamentos (Administrador)
 
 **23** - O Administrador deve poder confirmar que recebeu uma transferência bancária, marcando a inscrição como "Paga".
 
