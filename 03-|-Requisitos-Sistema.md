@@ -1,380 +1,145 @@
 # 03 - Requisitos de Sistema
 
-## Introdução
-
-Os requisitos de sistema especificam de forma detalhada e precisa as funcionalidades do sistema, os seus serviços e as restrições operacionais. Estes requisitos são mais técnicos que os requisitos de utilizador e servem de base para a implementação do sistema.
+Os requisitos de sistema descrevem de forma mais técnica o que o sistema precisa de implementar.
 
 ---
 
 ## Requisitos Funcionais
 
-### 01 - Gestão de Utilizadores e Autenticação
+### Autenticação e Utilizadores
 
-#### 01.1 - Registo de Participante
-- O sistema deve permitir o registo de novos participantes através de um formulário que captura: nome completo, email (único), password (mínimo 8 caracteres), tipo de participante (Estudante/Não Estudante), contacto telefónico.
-- O sistema deve validar o formato do email e garantir que não existem emails duplicados na base de dados.
-- O sistema deve encriptar a password antes de a armazenar na base de dados.
-- Após registo bem-sucedido, o sistema deve criar uma sessão e autenticar automaticamente o utilizador.
+**01** - Registo: capturar nome, email (único), password (min 8 chars), tipo participante, contacto. Validar formato email e encriptar password.
 
-#### 01.2 - Autenticação de Utilizador
-- O sistema deve permitir a autenticação através de email e password.
-- O sistema deve verificar as credenciais contra os dados armazenados na base de dados.
-- O sistema deve criar uma sessão para utilizadores autenticados com sucesso.
-- O sistema deve retornar erro específico em caso de credenciais inválidas.
-- O sistema deve identificar o tipo de utilizador (Administrador/Participante/Operador) e carregar as permissões correspondentes.
+**02** - Login: validar email e password, criar sessão, identificar tipo de utilizador e carregar permissões.
 
-#### 01.3 - Gestão de Sessão
-- O sistema deve manter a sessão ativa enquanto o utilizador estiver a interagir com o sistema.
-- O sistema deve permitir que o utilizador termine a sessão explicitamente (logout).
-- O sistema deve limpar todos os dados de sessão quando o utilizador faz logout.
+**03** - Logout: terminar sessão e limpar dados da sessão.
 
 ---
 
-### 02 - Gestão de Eventos
+### Eventos (Administrador)
 
-#### 02.1 - Criar Evento
-- O sistema deve permitir que Administradores criem eventos fornecendo:
-  - Nome do evento (obrigatório, máximo 200 caracteres)
-  - Descrição (obrigatório, texto longo)
-  - Local (obrigatório, máximo 300 caracteres)
-  - Data de início (obrigatório, formato: YYYY-MM-DD HH:MM)
-  - Data de fim (obrigatório, formato: YYYY-MM-DD HH:MM)
-  - Número máximo de participantes (obrigatório, inteiro positivo)
-  - Data de início das inscrições (obrigatório)
-  - Data de fim das inscrições (obrigatório)
-  - Informações de pagamento: IBAN, referência, observações (todos obrigatórios)
-- O sistema deve validar que a data de fim é posterior à data de início.
-- O sistema deve validar que o período de inscrições está contido no intervalo antes do evento.
-- O sistema deve atribuir automaticamente um identificador único ao evento.
-- O sistema deve registar a data e hora de criação do evento e o administrador criador.
+**04** - Criar evento com: nome (max 200 chars), descrição, local (max 300 chars), datas início/fim, capacidade máxima (inteiro positivo), período inscrições, IBAN, referência, criação de um ID único por evento.
 
-#### 02.2 - Editar Evento
-- O sistema deve permitir que Administradores editem qualquer campo de um evento existente.
-- O sistema deve validar as mesmas regras aplicadas na criação.
-- O sistema deve registar a data e hora da última modificação.
-- O sistema deve permitir edição apenas se o utilizador autenticado for Administrador.
+**05** - Validar que data fim > data início e período inscrições está antes do evento.
 
-#### 02.3 - Cancelar Evento
-- O sistema deve permitir que Administradores marquem um evento como "Cancelado".
-- O sistema deve manter o registo do evento cancelado na base de dados.
-- O sistema não deve permitir novas inscrições em eventos cancelados.
-- O sistema deve registar a data e hora de cancelamento.
+**06** - Editar qualquer campo do evento com as mesmas validações.
 
-#### 02.4 - Listar Eventos
-- O sistema deve permitir que Administradores visualizem todos os eventos (ativos e cancelados).
-- O sistema deve permitir filtrar eventos por estado (ativo/cancelado) e por data.
-- O sistema deve apresentar: nome, local, data, número de inscrições, capacidade máxima e estado.
+**07** - Marcar evento como "Cancelado" (manter na BD, bloquear novas inscrições).
+
+**08** - Listar todos os eventos com filtros por estado e data.
 
 ---
 
-### 03 - Gestão de Fases de Inscrição
+### Fases de Inscrição
 
-#### 03.1 - Definir Fases de Inscrição
-- O sistema deve permitir que Administradores definam 3 fases para cada evento:
-  - **Early**: Data início, data fim, preço estudante, preço não-estudante
-  - **Late**: Data início, data fim, preço estudante, preço não-estudante
-  - **Durante Evento**: Data início, data fim, preço estudante, preço não-estudante
-- O sistema deve validar que as datas das fases não se sobrepõem.
-- O sistema deve validar que todas as fases estão contidas no período global de inscrições do evento.
-- O sistema deve validar que os preços são valores numéricos positivos.
+**09** - Definir 3 fases (Early, Late, Durante Evento) cada uma com: data início, data fim, preço estudante, preço não-estudante.
 
-#### 03.2 - Determinar Fase Ativa
-- O sistema deve calcular automaticamente qual a fase de inscrição ativa no momento, comparando a data/hora atual com as datas definidas para cada fase.
-- O sistema deve retornar "Fora do Período" se nenhuma fase estiver ativa.
-- O sistema deve usar a fase ativa para calcular o preço da inscrição.
+**10** - Validar que fases não se sobrepõem e estão dentro do período de inscrições.
+
+**11** - Calcular automaticamente qual fase está ativa comparando data/hora atual com datas definidas.
 
 ---
 
-### 04 - Gestão de Opções Adicionais
+### Opções Adicionais
 
-#### 04.1 - Criar Opção Adicional
-- O sistema deve permitir que Administradores criem opções adicionais para um evento, especificando:
-  - Nome da opção (obrigatório, máximo 100 caracteres)
-  - Descrição (opcional, máximo 500 caracteres)
-  - Preço (obrigatório, numérico positivo ou zero)
-  - Tipo (obrigatório: Opcional/Obrigatória)
-- O sistema deve associar a opção ao evento específico.
-- O sistema deve atribuir um identificador único à opção.
+**12** - Criar opção com: nome (max 100 chars), descrição (max 500 chars), preço (≥0), tipo (Opcional/Obrigatória).
 
-#### 04.2 - Editar Opção Adicional
-- O sistema deve permitir que Administradores editem qualquer campo de uma opção adicional existente.
-- O sistema deve validar as mesmas regras aplicadas na criação.
-
-#### 04.3 - Remover Opção Adicional
-- O sistema deve permitir que Administradores removam opções adicionais de eventos.
-- O sistema deve validar se a opção não está associada a inscrições existentes antes de remover.
-- Se existirem inscrições associadas, o sistema deve marcar a opção como "Inativa" em vez de a remover.
+**13** - Editar ou remover opções. Se houver inscrições associadas, marcar como "Inativa" em vez de apagar.
 
 ---
 
-### 05 - Consulta de Eventos (Participante)
+### Consulta de Eventos (Participante)
 
-#### 05.1 - Listar Eventos Disponíveis
-- O sistema deve apresentar aos Participantes apenas eventos com:
-  - Estado "Ativo" (não cancelados)
-  - Período de inscrições em curso (data atual entre início e fim das inscrições)
-  - Capacidade disponível (número de inscrições confirmadas < máximo de participantes)
-- O sistema deve apresentar: nome, data, local, descrição resumida (primeiros 200 caracteres).
-- O sistema deve ordenar os eventos por data de início (mais próximos primeiro).
+**14** - Listar apenas eventos ativos, com inscrições abertas e capacidade disponível. Ordenar por data (mais próximos primeiro).
 
-#### 05.2 - Visualizar Detalhes do Evento
-- O sistema deve apresentar toda a informação do evento:
-  - Nome, descrição completa, local, datas e horários
-  - Número de vagas disponíveis (máximo - inscrições confirmadas)
-  - Fase de inscrição atual e preços correspondentes
-  - Lista de opções adicionais disponíveis com preços
-  - Instruções de pagamento (IBAN, referência, observações)
+**15** - Mostrar detalhes completos: info do evento, vagas disponíveis, fase atual, preços, opções e dados de pagamento.
 
 ---
 
-### 06 - Inscrição em Eventos
+### Inscrição
 
-#### 06.1 - Criar Inscrição
-- O sistema deve permitir que Participantes se inscrevam em eventos disponíveis.
-- O sistema deve verificar se o Participante já tem inscrição ativa no evento (não permitir duplicados).
-- O sistema deve verificar se ainda há capacidade disponível.
-- O sistema deve verificar se o período de inscrições está ativo.
-- O sistema deve registar:
-  - ID do participante
-  - ID do evento
-  - Tipo de participante (Estudante/Não Estudante)
-  - Fase de inscrição ativa no momento
-  - Data e hora da inscrição
-  - Estado inicial: "Pendente de Pagamento"
+**16** - Criar inscrição registando: ID participante, ID evento, tipo participante, fase ativa, data/hora, estado "Pendente de Pagamento".
 
-#### 06.2 - Selecionar Opções Adicionais
-- O sistema deve permitir que o Participante selecione opções adicionais durante a inscrição.
-- O sistema deve validar que todas as opções obrigatórias foram selecionadas.
-- O sistema deve registar cada opção selecionada associada à inscrição.
+**17** - Validar: não permitir duplicados, verificar capacidade, verificar período ativo.
 
-#### 06.3 - Calcular Valor Total
-- O sistema deve calcular automaticamente o valor total da inscrição:
-  - **Valor Base** = Preço da fase ativa para o tipo de participante
-  - **Valor Opções** = Soma dos preços de todas as opções selecionadas
-  - **Valor Total** = Valor Base + Valor Opções
-- O sistema deve armazenar o valor total calculado na inscrição.
-- O sistema deve apresentar o valor total ao Participante antes da confirmação.
+**18** - Validar que todas as opções obrigatórias foram selecionadas.
 
-#### 06.4 - Apresentar Instruções de Pagamento
-- Após confirmar a inscrição, o sistema deve apresentar:
-  - Número da inscrição (identificador único)
-  - Valor total a pagar
-  - IBAN para transferência
-  - Referência a incluir na transferência
-  - Observações adicionais
-  - Prazo para pagamento (data fim das inscrições)
+**19** - Calcular valor total = preço base (fase + tipo) + soma das opções selecionadas.
 
-#### 06.5 - Consultar Inscrições do Participante
-- O sistema deve permitir que Participantes visualizem lista das suas inscrições.
-- Para cada inscrição, o sistema deve apresentar:
-  - Nome do evento, data
-  - Valor total pago
-  - Estado do pagamento
-  - Opções adicionais selecionadas
-  - Data da inscrição
+**20** - Após inscrição, mostrar: número inscrição, valor, IBAN, referência, prazo pagamento.
+
+**21** - Permitir editar inscrição (incluindo opções) apenas se estado for "Pendente". Recalcular valor automaticamente.
+
+**22** - Listar inscrições do participante com: evento, valor, estado, opções, data.
 
 ---
 
-### 07 - Gestão de Inscrições (Administrador)
+### Gestão de Inscrições (Administrador)
 
-#### 07.1 - Listar Inscrições de Evento
-- O sistema deve permitir que Administradores visualizem todas as inscrições de um evento específico.
-- Para cada inscrição, o sistema deve apresentar:
-  - Nome do participante, email, contacto
-  - Tipo de participante
-  - Fase de inscrição aplicada
-  - Opções adicionais selecionadas
-  - Valor total
-  - Estado do pagamento
-  - Data da inscrição
-- O sistema deve permitir filtrar por estado de pagamento.
-- O sistema deve permitir ordenar por data de inscrição ou nome do participante.
+**23** - Listar todas as inscrições de um evento com: dados participante, tipo, fase, opções, valor, estado. Permitir filtrar e ordenar.
 
-#### 07.2 - Exportar Lista de Participantes
-- O sistema deve permitir que Administradores exportem a lista de inscrições em formato PDF.
-- O PDF deve conter:
-  - Cabeçalho com nome do evento, data, local
-  - Tabela com: Nome, Email, Tipo, Opções Adicionais, Estado de Pagamento
-  - Total de inscrições e valor total arrecadado
-  - Data e hora de geração do relatório
-- O sistema deve incluir apenas inscrições com estado "Paga" ou "Check-in Realizado".
+**24** - Exportar para PDF: cabeçalho evento, tabela participantes (só "Paga" ou "Check-in"), totais.
+
+**25** - Exportar para CSV/Excel com todos os dados para manipulação.
+
+**26** - Sistema verifica periodicamente inscrições "Pendentes" e muda para "Expirada" se passou prazo, libertando vaga.
 
 ---
 
-### 08 - Gestão de Pagamentos
+### Pagamentos
 
-#### 08.1 - Confirmar Pagamento
-- O sistema deve permitir que Administradores marquem uma inscrição como "Paga".
-- O sistema deve registar:
-  - Data de confirmação do pagamento
-  - Valor recebido (deve coincidir com valor da inscrição)
-  - Método: "Transferência Bancária"
-  - Observações (opcional)
-  - ID do administrador que confirmou
-- O sistema deve alterar o estado da inscrição de "Pendente de Pagamento" para "Paga".
+**27** - Confirmar pagamento: registar data confirmação, valor, método "Transferência", observações, ID admin. Mudar estado para "Paga".
 
-#### 08.2 - Adicionar Notas ao Pagamento
-- O sistema deve permitir que Administradores adicionem ou editem notas relacionadas com o pagamento de uma inscrição.
-- As notas devem ser texto livre (máximo 1000 caracteres).
-- O sistema deve registar a data e hora da adição/edição da nota.
+**28** - Adicionar/editar notas sobre pagamento (max 1000 chars).
 
-#### 08.3 - Consultar Pagamentos Pendentes
-- O sistema deve permitir que Administradores visualizem lista de todas as inscrições com estado "Pendente de Pagamento" para um evento.
-- O sistema deve calcular e apresentar o valor total pendente de confirmação.
+**29** - Listar inscrições pendentes e calcular valor total pendente.
 
 ---
 
-### 09 - Check-in no Evento
+### Check-in (Operador)
 
-#### 09.1 - Procurar Participante
-- O sistema deve permitir que Operadores procurem participantes por:
-  - Nome (pesquisa parcial, case-insensitive)
-  - Email (pesquisa exata)
-- A pesquisa deve ser restrita a inscrições de um evento específico selecionado.
-- O sistema deve apresentar lista de resultados com: Nome, Email, Estado de Pagamento, Check-in Realizado.
+**30** - Procurar participante por nome (parcial) ou email (exato) num evento específico.
 
-#### 09.2 - Visualizar Detalhes do Participante
-- O sistema deve permitir que Operadores visualizem informação detalhada de uma inscrição:
-  - Dados do participante (nome, email, contacto)
-  - Tipo de participante
-  - Fase de inscrição
-  - Opções adicionais selecionadas
-  - Estado do pagamento
-  - Data de confirmação do pagamento (se aplicável)
-  - Estado do check-in
+**31** - Mostrar detalhes do participante: dados pessoais, tipo, fase, opções, estado pagamento, estado check-in.
 
-#### 09.3 - Registar Check-in
-- O sistema deve permitir que Operadores registem o check-in de um participante.
-- O sistema deve validar que o pagamento foi confirmado antes de permitir check-in.
-- O sistema deve registar:
-  - Data e hora do check-in
-  - ID do operador que registou
-- O sistema deve alterar o estado da inscrição para "Check-in Realizado".
-- O sistema não deve permitir registar check-in duplicado para a mesma inscrição.
+**32** - Registar check-in: validar que está pago, registar data/hora e ID operador, mudar estado para "Check-in Realizado". Não permitir duplicados.
 
-#### 09.4 - Registar Pagamento no Local
-- O sistema deve permitir que Operadores registem pagamentos excecionais no local.
-- O sistema deve:
-  - Marcar o método de pagamento como "No Local"
-  - Registar observação: "Comprovativo apresentado ao Operador [Nome]"
-  - Alterar estado de pagamento para "Paga"
-  - Registar data, hora e ID do operador
-  - Permitir imediatamente o registo de check-in
-- Este processo deve ser restrito a situações excecionais no dia do evento.
+**33** - Pagamento no local: marcar método "No Local", adicionar nota "Comprovativo apresentado ao Operador [Nome]", mudar para "Paga", permitir check-in imediato.
 
 ---
 
 ## Requisitos Não-Funcionais
 
-### RNF01 - Usabilidade
+**01** - Interface simples e clara. Mensagens de erro compreensíveis.
 
-#### RNF01.1 - Interface Intuitiva
-- O sistema deve ter uma interface clara e intuitiva, minimizando o número de cliques necessários para completar tarefas comuns.
-- Mensagens de erro devem ser claras e indicar como corrigir o problema.
+**02** - Consultas em <2s, operações de escrita em <3s, cálculo preços <500ms.
 
-#### RNF01.2 - Feedback Visual
-- O sistema deve fornecer feedback visual imediato para todas as ações do utilizador (ex: botões de loading, mensagens de sucesso/erro).
+**03** - Passwords encriptadas (bcrypt ou SHA-256), nunca mostrar em texto.
 
----
+**04** - Validar permissões em todas as operações. Registar tentativas de acesso não autorizado.
 
-### RNF02 - Desempenho
+**05** - Sessões seguras com tokens, expirar após 30min inatividade.
 
-#### RNF02.1 - Tempo de Resposta
-- O sistema deve responder a pedidos de consulta em menos de 2 segundos em condições normais.
-- Operações de escrita (criar, editar) devem completar em menos de 3 segundos.
+**06** - Operações críticas (pagamento, check-in) devem ser transacionais.
 
-#### RNF02.2 - Cálculo de Preços
-- O cálculo do valor da inscrição deve ser instantâneo (menos de 500ms).
+**07** - Código orientado a objetos, modular e documentado.
+
+**08** - Base de dados relacional com esquema documentado.
 
 ---
 
-### RNF03 - Segurança
+## Regras de Negócio
 
-#### RNF03.1 - Encriptação de Passwords
-- O sistema deve armazenar passwords encriptadas usando algoritmo seguro (ex: bcrypt, SHA-256).
-- O sistema nunca deve apresentar passwords em texto simples.
+**01** - Apenas transferência bancária. Uma inscrição = um pagamento.
 
-#### RNF03.2 - Controlo de Acesso
-- O sistema deve validar permissões em cada operação, garantindo que utilizadores apenas acedem a funcionalidades do seu perfil.
-- Tentativas de acesso não autorizado devem ser registadas.
+**02** - Todos os eventos têm exatamente 3 fases sequenciais (Early, Late, Durante).
 
-#### RNF03.3 - Sessões Seguras
-- O sistema deve implementar gestão segura de sessões com tokens.
-- Sessões devem expirar após período de inatividade (sugestão: 30 minutos).
+**03** - Apenas 2 tipos de participante: Estudante e Não Estudante.
 
 ---
 
-### RNF04 - Fiabilidade
+## Capacidades Mínimas
 
-#### RNF04.1 - Integridade de Dados
-- O sistema deve garantir consistência dos dados através de validações e transações.
-- Operações críticas (confirmação de pagamento, check-in) devem ser transacionais.
-
-#### RNF04.2 - Tratamento de Erros
-- O sistema deve tratar todos os erros de forma adequada, apresentando mensagens apropriadas ao utilizador.
-- Erros críticos devem ser registados para análise posterior.
-
----
-
-### RNF05 - Manutenibilidade
-
-#### RNF05.1 - Código Estruturado
-- O sistema deve ser desenvolvido seguindo boas práticas de programação orientada a objetos.
-- O código deve ser modular e bem documentado.
-
-#### RNF05.2 - Base de Dados
-- O sistema deve usar base de dados relacional com esquema bem definido.
-- Deve haver documentação do modelo de dados.
-
----
-
-### RNF06 - Portabilidade
-
-#### RNF06.1 - Independência de Plataforma
-- O sistema backend deve ser independente de plataforma, podendo executar em diferentes sistemas operativos.
-
----
-
-### RNF07 - Escalabilidade
-
-#### RNF07.1 - Capacidade
-- O sistema deve suportar pelo menos 1000 utilizadores registados.
-- O sistema deve suportar pelo menos 100 eventos ativos simultaneamente.
-- O sistema deve suportar pelo menos 10000 inscrições totais.
-
----
-
-## Requisitos de Domínio
-
-### 01 - Regras de Negócio Obrigatórias
-
-#### 01.1 - Pagamento Único por Transferência
-- O sistema deve suportar exclusivamente pagamentos por transferência bancária.
-- Cada inscrição deve ter apenas um registo de pagamento associado.
-
-#### 01.2 - Fases de Inscrição Fixas
-- Todos os eventos devem ter exatamente 3 fases de inscrição: Early, Late, Durante o Evento.
-- As fases são sequenciais e não se sobrepõem.
-
-#### 01.3 - Tipos de Participante
-- O sistema deve suportar exatamente 2 tipos de participante: Estudante e Não Estudante.
-- Cada participante tem um tipo único definido no registo.
-
----
-
-## Rastreabilidade
-
-Cada requisito funcional () pode ser rastreado para um ou mais requisitos de utilizador (RU) correspondentes, conforme documentado na página anterior.
-
----
-
-## Prioridades
-
-### Prioridade Alta (Essencial para MVP)
-- 01, 02, 05, 06, 08.1, RNF03
-
-### Prioridade Média
-- 03, 04, 07, 08.2, 08.3, 09, RNF01, RNF02, RNF04
-
-### Prioridade Baixa
-- 08.2 (notas adicionais), RNF05, RNF06, RNF07
+- 1000 utilizadores registados
+- 100 eventos ativos simultâneos
+- 10000 inscrições totais
