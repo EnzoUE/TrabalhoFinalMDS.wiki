@@ -8,7 +8,7 @@ Os requisitos de sistema descrevem de forma mais técnica o que o sistema precis
 
 ### Autenticação e Utilizadores
 
-**01** - Registo: capturar nome, email (único), password (min 8 chars), tipo participante, contacto. Validar formato email e encriptar password.
+**01** - Registo: capturar nome, gerar um ID único por utilizador, email (único), password (min 8 chars), tipo participante, contacto. Validar formato email e encriptar password.
 
 **02** - Login: validar email e password, criar sessão, identificar tipo de utilizador e carregar permissões.
 
