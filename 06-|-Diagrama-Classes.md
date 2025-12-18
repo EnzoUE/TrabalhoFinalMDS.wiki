@@ -1,3 +1,4 @@
 06-Diagrama-Classes
 
-![Class Diagram1](https://github.com/user-attachments/assets/5236448a-40ed-48be-a131-c2d69b48e093)
+
+![WhatsApp Image 2025-12-18 at 18 08 28](https://github.com/user-attachments/assets/dc930ad6-8a18-41f7-9654-db3d27f08d74)
